@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Andrios • Oda</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg">
+  <!-- ÜST BAR (sabit) -->
+  <header class="topbar">
+    <div class="chip" id="clock">00:00</div>
+    <div class="chip">Online: <span id="roomOnline">0</span></div>
+  </header>
+
+  <main class="roomWrap">
+    <!-- ODA HEADER -->
+    <div class="roomHeader">
+      <div class="meBox">
+        <img id="meAvatar" class="meAvatar" src="" alt="me" />
+        <div>
+          <div class="meName" id="meName">...</div>
+          <div class="meRoom" id="roomInfo">Oda: ...</div>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; align-items:center;">
+        <button id="btnSettings" class="miniBtn" title="Ayarlar">⚙</button>
+        <button id="btnLeave" class="miniBtn" title="Odadan çık">Çık</button>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="roomMain">
+      <!-- CHAT COLUMN -->
+      <section class="chatCol">
+        <div id="msgList" class="msgList"></div>
+        <div id="typingLine" class="typingLine"></div>
+
+        <div class="composer">
+          <input id="msgInput" class="input" maxlength="800" placeholder="Mesaj yaz..." />
+          <button id="sendBtn" class="miniBtn">Gönder</button>
+
+          <!-- Sesli mesaj: basılı tut -->
+          <button id="holdToTalk" class="miniBtn" title="Basılı tut konuş">🎤</button>
+        </div>
+      </section>
+
+      <!-- SIDE COLUMN -->
+      <aside class="sideCol">
+        <div class="sideTitle">Chat’te Olanlar</div>
+        <div id="usersList"></div>
+
+        <div style="height:12px;"></div>
+
+        <!-- Yönetici/Ayarlar Paneli (şimdilik popup) -->
+        <div id="settingsPanel" class="panel hidden">
+          <div class="panelTitle">Ayarlar</div>
+
+          <div class="label">Tema</div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="miniBtn themeBtn" data-theme="sky">Gökyüzü</button>
+            <button class="miniBtn themeBtn" data-theme="dark">Koyu</button>
+            <button class="miniBtn themeBtn" data-theme="neon">Neon</button>
+          </div>
+
+          <div class="hint" id="settingsHint"></div>
+        </div>
+
+        <div class="hint">
+          Oda sahibiyse: kullanıcı atma / PIN değiştirme / oda kapatma sonraki adımda.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- UI helpers -->
+  <script src="js/ui.js"></script>
+  <!-- room logic -->
+  <script src="js/room.js"></script>
+</body>
+</html>

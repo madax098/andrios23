@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Andrios</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="bg">
+  <!-- ÜST BAR -->
+  <header class="topbar">
+    <div class="chip" id="clock">00:00</div>
+    <div class="chip">Aktif: <span id="globalOnline">0</span></div>
+  </header>
+
+  <!-- ANA KART -->
+  <main class="card">
+    <div class="brand">
+      <h1 class="title">ANDRIOS</h1>
+      <div class="subtitle">Odalar • PIN • Chat</div>
+    </div>
+
+    <!-- Profil -->
+    <section class="profile">
+      <div class="profileTop">
+        <img id="avatarPreview" class="avatarBig" src="https://picsum.photos/seed/andrios1/160" alt="avatar" />
+        <div class="nameBox">
+          <label class="label">Adın</label>
+          <input id="nameInput" class="input" maxlength="18" placeholder="Örn: Halit" />
+        </div>
+      </div>
+
+      <div class="labelRow">
+        <div class="label">Profil seç (bilim kurgu)</div>
+        <button id="shuffleAvatars" class="btn btnGhost" type="button">Karıştır</button>
+      </div>
+
+      <!-- 6 avatar -->
+      <div id="avatarGrid" class="avatarGrid"></div>
+    </section>
+
+    <!-- Menü -->
+    <nav class="menu">
+      <button id="btnCreateScreen" class="menuBtn">Oda Oluştur</button>
+      <button id="btnJoinScreen" class="menuBtn">Odaya Gir</button>
+    </nav>
+
+    <!-- Oda Oluştur Panel -->
+    <section id="createPanel" class="panel hidden">
+      <div class="panelTitle">Oda Oluştur</div>
+
+      <label class="label">Oda adı</label>
+      <input id="createRoomName" class="input" maxlength="30" placeholder="Örn: Gece Ekibi" />
+
+      <label class="label">Oda PIN (zorunlu)</label>
+      <input id="createRoomPin" class="input" maxlength="20" placeholder="Örn: 1234" />
+
+      <button id="btnCreateRoom" class="btn">Odayı Oluştur</button>
+      <div id="createMsg" class="hint"></div>
+    </section>
+
+    <!-- Odaya Gir Panel -->
+    <section id="joinPanel" class="panel hidden">
+      <div class="panelTitle">Odaya Gir</div>
+
+      <label class="label">Oda Kodu</label>
+      <input id="joinRoomId" class="input" maxlength="10" placeholder="Örn: A1B2C3" />
+
+      <label class="label">PIN</label>
+      <input id="joinRoomPin" class="input" maxlength="20" placeholder="Örn: 1234" />
+
+      <button id="btnJoinRoom" class="btn">Odaya Gir</button>
+
+      <div class="roomsBox">
+        <div class="roomsTitle">Aktif Odalar</div>
+        <div id="roomsList" class="roomsList"></div>
+      </div>
+
+      <div id="joinMsg" class="hint"></div>
+    </section>
+
+    <footer class="footerHint">
+      İpucu: Oda kodunu arkadaşına gönder, PIN ile girsin.
+    </footer>
+  </main>
+
+  <!-- Socket.io client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <!-- UI yardımcıları -->
+  <script src="js/ui.js"></script>
+  <!-- Giriş ekranı JS -->
+  <script src="js/app.js"></script>
+</body>
+</html>
